@@ -1,0 +1,60 @@
+[gd_scene load_steps=10 format=3 uid="uid://dk82iao4r5v76"]
+
+[ext_resource type="Texture2D" uid="uid://djeluhaxe3efo" path="res://textures/test/greybox_grey_grid.png" id="1_a0tk4"]
+[ext_resource type="Script" uid="uid://284u25exl3v8" path="res://player.gd" id="2_noarx"]
+[ext_resource type="Texture2D" uid="uid://pgod8bbsh8fh" path="res://textures/test/greybox_light_grid.png" id="3_r3fl7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jka67"]
+albedo_texture = ExtResource("1_a0tk4")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a0tk4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
+albedo_texture = ExtResource("3_r3fl7")
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a0tk4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(3.38687, 0, 0, 0, 0.874321, 0, 0, 0, 1.44574, 0, -0.428227, 0.156598)
+material_override = SubResource("StandardMaterial3D_jka67")
+use_collision = true
+size = Vector3(5, 1, 10)
+
+[node name="player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08189, 1)
+script = ExtResource("2_noarx")
+SPEED = 200.0
+acc_speed = 0.1
+camera = NodePath("Camera")
+
+[node name="Camera" type="Camera3D" parent="player"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -0.2, 0.5)
+fov = 90.0
+
+[node name="collider" type="CollisionShape3D" parent="player"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.5, 0)
+shape = SubResource("CylinderShape3D_a0tk4")
+
+[node name="render" type="CSGCylinder3D" parent="player"]
+transform = Transform3D(1.042, 0, 0, 0, 0.5, 0, 0, 0, 1.042, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_i5arm")
