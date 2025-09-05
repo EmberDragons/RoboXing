@@ -1,0 +1,187 @@
+[gd_scene load_steps=16 format=3 uid="uid://b0hjuofonraxg"]
+
+[ext_resource type="Script" uid="uid://cngxe07eqamkk" path="res://scripts/button/button.gd" id="1_3q610"]
+[ext_resource type="Texture2D" uid="uid://5b1ikjyp7qoj" path="res://textures/test/greybox_grey_solid_2.png" id="2_i7y4x"]
+[ext_resource type="Texture2D" uid="uid://bjsofleas63b6" path="res://textures/test/greybox_red_grid.png" id="3_1bdt2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8m7bo"]
+size = Vector3(1, 0.097168, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t81cg"]
+albedo_texture = ExtResource("2_i7y4x")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_is61r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iw4ej"]
+albedo_texture = ExtResource("3_1bdt2")
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jkx8l"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3q610"]
+height = 0.0481567
+radius = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8r4pl"]
+size = Vector3(1.4, 0.6, 1.4)
+
+[sub_resource type="Animation" id="Animation_6tupn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("button:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.345716, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("base:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.4, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("base:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_s0xya"]
+resource_name = "down"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("button:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.345716, 0), Vector3(0, -0.415791, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3q610"]
+resource_name = "fall"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("base:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 0.535887),
+"update": 0,
+"values": [Vector3(0, -0.4, 0), Vector3(0, -0.4, 5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("button:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 0.5),
+"update": 0,
+"values": [Vector3(0, -0.4, 0), Vector3(0, -0.4, 5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("base:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 0.378929),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 3.83972, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dogef"]
+resource_name = "up"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("button:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.415791, 0), Vector3(0, -0.345716, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vk00k"]
+_data = {
+&"RESET": SubResource("Animation_6tupn"),
+&"down": SubResource("Animation_s0xya"),
+&"fall": SubResource("Animation_3q610"),
+&"up": SubResource("Animation_dogef")
+}
+
+[node name="BUTTON" type="StaticBody3D"]
+script = ExtResource("1_3q610")
+
+[node name="collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.451416, 0)
+shape = SubResource("BoxShape3D_8m7bo")
+
+[node name="base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.130575, 0, 0, 0, 1, 0, -0.4, 0)
+material_override = SubResource("StandardMaterial3D_t81cg")
+mesh = SubResource("BoxMesh_is61r")
+
+[node name="button" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.345716, 0)
+material_override = SubResource("StandardMaterial3D_iw4ej")
+mesh = SubResource("CylinderMesh_jkx8l")
+
+[node name="ButtonCol" type="StaticBody3D" parent="button"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="button/ButtonCol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0454406, 0)
+shape = SubResource("CylinderShape3D_3q610")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.242022, 0)
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.056459, 0)
+shape = SubResource("BoxShape3D_8r4pl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_vk00k")
+}
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

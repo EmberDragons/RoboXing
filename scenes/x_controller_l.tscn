@@ -1,0 +1,113 @@
+[gd_scene load_steps=14 format=3 uid="uid://7h4ukw3xlesw"]
+
+[ext_resource type="Script" uid="uid://b7j0a4npxl5x" path="res://scripts/controllers/axis_controller.gd" id="1_wkwn5"]
+[ext_resource type="Texture2D" uid="uid://djeluhaxe3efo" path="res://textures/test/greybox_grey_grid.png" id="2_4b1q0"]
+[ext_resource type="Texture2D" uid="uid://pgod8bbsh8fh" path="res://textures/test/greybox_light_grid.png" id="3_javst"]
+[ext_resource type="Texture2D" uid="uid://bjsofleas63b6" path="res://textures/test/greybox_red_grid.png" id="4_xl11h"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8t5b6"]
+radius = 0.25
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2wprr"]
+albedo_texture = ExtResource("2_4b1q0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cjdnv"]
+albedo_texture = ExtResource("3_javst")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cgl6c"]
+size = Vector3(0.1, 0.233826, 0.255176)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fw6ml"]
+albedo_texture = ExtResource("4_xl11h")
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sjkb1"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.1
+
+[sub_resource type="Animation" id="Animation_qbvm0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area_button/button:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.161801, 0.0521778, -0.17708)]
+}
+
+[sub_resource type="Animation" id="Animation_w0a5b"]
+resource_name = "pressed"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area_button/button:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.266667, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.186, 0.052, -0.177), Vector3(-0.140597, 0.0521778, -0.17708), Vector3(-0.186, 0.052, -0.177)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bgg8d"]
+_data = {
+&"RESET": SubResource("Animation_qbvm0"),
+&"pressed": SubResource("Animation_w0a5b")
+}
+
+[node name="x_controller_l" type="Node3D" node_paths=PackedStringArray("animation")]
+script = ExtResource("1_wkwn5")
+Axis_used = 2
+handle_max_rot = 45.0
+SPEED = 1.5
+animation = NodePath("AnimationPlayer")
+
+[node name="rotation_pt" type="Node3D" parent="."]
+
+[node name="Area3D" type="Area3D" parent="rotation_pt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="rotation_pt/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011, -0.34, -0.009)
+shape = SubResource("CapsuleShape3D_8t5b6")
+
+[node name="top" type="CSGCylinder3D" parent="rotation_pt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.534561, 0)
+layers = 2
+material_override = SubResource("StandardMaterial3D_2wprr")
+radius = 0.05
+height = 0.8
+
+[node name="base" type="CSGBox3D" parent="."]
+transform = Transform3D(0.315884, 0, 0, 0, 1, 0, 0, 0, 0.689906, 0, 0.0397293, 0)
+material_override = SubResource("StandardMaterial3D_cjdnv")
+use_collision = true
+size = Vector3(1, 0.293344, 1)
+
+[node name="Area_button" type="Area3D" parent="." groups=["button"]]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.0279563, 0, -0.367283)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area_button"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.244911, 0.0651381, -0.166723)
+shape = SubResource("BoxShape3D_cgl6c")
+
+[node name="button" type="MeshInstance3D" parent="Area_button"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -0.161801, 0.0521778, -0.17708)
+material_override = SubResource("StandardMaterial3D_fw6ml")
+mesh = SubResource("CylinderMesh_sjkb1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_bgg8d")
+}

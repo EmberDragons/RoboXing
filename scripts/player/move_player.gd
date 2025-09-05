@@ -17,6 +17,12 @@ var rng = RandomNumberGenerator.new()
 var shake_strength : float = 0.0
 var shake_strength_plus : float = 0.0
 
+#---------------------------- SOUNDS ----------------------------------------
+@export var motor_sound:AudioStreamPlayer3D
+var pitch_strength:float = 0.4:
+	set(value):
+		pitch_strength = clamp(value,0.4,1.4)
+var pitch_start_val
 
 var max_angle_x:int = 75
 
@@ -30,20 +36,38 @@ var fov_change_speed:float = 2.0
 
 var has_stopped:bool = true
 
+
+# check if we can move the player
+var can_move = true
+
+
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	based_cam_fov = camera.fov
+	pitch_start_val = pitch_strength
 
 func _physics_process(delta):
 	# part 1 robot movement (forward and backward)
 	if abs(direction)>m_movement_start:
 		velocity = (direction * SPEED * delta) * Vector3(sin(rotation.y),
 						0 ,cos(rotation.y)) #trigonometry
+		
+		#sounds
+		Run_motor()
+		pitch_strength+=2*delta
 	else: #we stop moving
 		velocity = Vector3.ZERO
+		
+		#sounds
+		pitch_strength = lerpf(pitch_strength, pitch_start_val, delta*6)
+		if floor(pitch_strength*100)/100 == pitch_start_val:
+			Stop_motor()
+		else:
+			Run_motor()
 	
 	var dir = Input.get_axis("backward","forward")
 	# no key pressed -> stop
-	if dir == 0 :
+	if dir == 0 or can_move == false:
 		direction*=friction
 		has_stopped=true
 		camera.fov = lerpf(camera.fov,based_cam_fov,delta*fov_change_speed)
@@ -59,16 +83,29 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	
-	# part 2 camera movement and rotation
-	var camera_x = Input.get_axis("camera_u","camera_d")
-	var camera_y = Input.get_axis("camera_r","camera_l")
-	# we apply the rotation to the camera and player
-	if (camera.rotation_degrees.x<max_angle_x and camera.rotation_degrees.x>-max_angle_x) or(camera.rotation_degrees.x>max_angle_x and camera_x>0) or (camera.rotation_degrees.x<-max_angle_x and camera_x<0):
-		camera.rotate_x(CAM_SPEED*camera_x)
-	rotate_y(CAM_SPEED*camera_y)
+	if (can_move):
+		var rot_dir = Input.get_axis("left","right")
+		rotate_y(CAM_SPEED*-rot_dir)
+		
+		
+	if (Input.is_action_just_pressed("shift")):
+		can_move = false
+	if (Input.is_action_just_released("shift")):
+		can_move = true
+	
+	
+#camera rotation with mouse
+func _input(event: InputEvent) -> void:
+	if Input.MOUSE_MODE_CAPTURED:
+		if event is InputEventMouseMotion:
+			rotate_y(CAM_SPEED*-event.relative.x)
+			if (camera.rotation_degrees.x<max_angle_x and camera.rotation_degrees.x>-max_angle_x) or(camera.rotation_degrees.x>max_angle_x and event.relative.y>0) or (camera.rotation_degrees.x<-max_angle_x and event.relative.y<0):
+				camera.rotate_x(CAM_SPEED*event.relative.y)
 	
 func _process(delta):
 	move_cam_shake(delta) #shaking screen
+	
+	
 
 
 # camera shake
@@ -77,7 +114,7 @@ func apply_shake() -> void:
 	shake_strength_plus=randomStrength
 
 func apply_continuous_shake() -> void:
-	shake_strength=randomStrength*2
+	shake_strength=randomStrength*1.7
 
 func random_offset() -> float:
 	return float(rng.randf_range(-(shake_strength+shake_strength_plus), shake_strength+shake_strength_plus))
@@ -87,3 +124,11 @@ func move_cam_shake(delta):
 	shake_strength_plus = lerpf(shake_strength_plus,0,shakeFade*delta)
 	camera.h_offset = random_offset()
 	camera.v_offset = random_offset()
+
+func Run_motor():
+	if (motor_sound.playing==false):
+		motor_sound.play()
+	motor_sound.pitch_scale = pitch_strength
+	
+func Stop_motor():
+	motor_sound.stop()

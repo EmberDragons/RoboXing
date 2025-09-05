@@ -1,0 +1,39 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bgb8qyl5dhi5v"
+path.s3tc="res://.godot/imported/body_robotblend_MetalCorrodedHeavy001_NRM_2K_METALNESS-MetalCorrodedHeavy001_ROUGHNESS_2K_METALNESS.png-82dac01c3014f52681493d624b2909da.s3tc.ctex"
+path.etc2="res://.godot/imported/body_robotblend_MetalCorrodedHeavy001_NRM_2K_METALNESS-MetalCorrodedHeavy001_ROUGHNESS_2K_METALNESS.png-82dac01c3014f52681493d624b2909da.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "080a42a089c0094f64ab93d406fdb6da"
+}
+
+[deps]
+
+source_file="res://models/robot_body/body_robotblend_MetalCorrodedHeavy001_NRM_2K_METALNESS-MetalCorrodedHeavy001_ROUGHNESS_2K_METALNESS.png"
+dest_files=["res://.godot/imported/body_robotblend_MetalCorrodedHeavy001_NRM_2K_METALNESS-MetalCorrodedHeavy001_ROUGHNESS_2K_METALNESS.png-82dac01c3014f52681493d624b2909da.s3tc.ctex", "res://.godot/imported/body_robotblend_MetalCorrodedHeavy001_NRM_2K_METALNESS-MetalCorrodedHeavy001_ROUGHNESS_2K_METALNESS.png-82dac01c3014f52681493d624b2909da.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

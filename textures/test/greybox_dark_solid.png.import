@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dr8r72unt66hu"
 path.s3tc="res://.godot/imported/greybox_dark_solid.png-cb972d8cd6fe6f79726fb5c570b3dcb0.s3tc.ctex"
+path.etc2="res://.godot/imported/greybox_dark_solid.png-cb972d8cd6fe6f79726fb5c570b3dcb0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/test/greybox_dark_solid.png"
-dest_files=["res://.godot/imported/greybox_dark_solid.png-cb972d8cd6fe6f79726fb5c570b3dcb0.s3tc.ctex"]
+dest_files=["res://.godot/imported/greybox_dark_solid.png-cb972d8cd6fe6f79726fb5c570b3dcb0.s3tc.ctex", "res://.godot/imported/greybox_dark_solid.png-cb972d8cd6fe6f79726fb5c570b3dcb0.etc2.ctex"]
 
 [params]
 

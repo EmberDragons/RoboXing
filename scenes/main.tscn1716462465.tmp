@@ -1,0 +1,445 @@
+[gd_scene load_steps=37 format=3 uid="uid://dk82iao4r5v76"]
+
+[ext_resource type="Texture2D" uid="uid://djeluhaxe3efo" path="res://textures/test/greybox_grey_grid.png" id="1_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://pgod8bbsh8fh" path="res://textures/test/greybox_light_grid.png" id="2_tipki"]
+[ext_resource type="Texture2D" uid="uid://bkw82ewysnsl0" path="res://textures/test/greybox_purple_grid.png" id="3_85g3d"]
+[ext_resource type="Script" uid="uid://284u25exl3v8" path="res://scripts/player/move_player.gd" id="4_choun"]
+[ext_resource type="PackedScene" uid="uid://b0hjuofonraxg" path="res://scenes/button.tscn" id="4_trceg"]
+[ext_resource type="Script" uid="uid://q7ag1by4wo6g" path="res://scripts/player/detector.gd" id="5_ya4ey"]
+[ext_resource type="Script" uid="uid://b7j0a4npxl5x" path="res://scripts/controllers/axis_controller.gd" id="6_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://dlua1yxqmnfqj" path="res://sounds/motor.mp3" id="6_tipki"]
+[ext_resource type="Texture2D" uid="uid://cpnhyxx01eofg" path="res://textures/test/greybox_green_grid.png" id="7_trceg"]
+[ext_resource type="Texture2D" uid="uid://cpfofxdaq13qx" path="res://textures/circle.png" id="9_85g3d"]
+[ext_resource type="Texture2D" uid="uid://c2qsqtjdaaet7" path="res://textures/test/greybox_dark_grid.png" id="10_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://5b1ikjyp7qoj" path="res://textures/test/greybox_grey_solid_2.png" id="11_eb6dy"]
+[ext_resource type="Script" uid="uid://c5usxwp31bu6m" path="res://scripts/controllers/attach_point.gd" id="11_trceg"]
+[ext_resource type="Texture2D" uid="uid://bjsofleas63b6" path="res://textures/test/greybox_red_grid.png" id="14_a8y0u"]
+[ext_resource type="AudioStream" uid="uid://bq74gf5y4x75x" path="res://sounds/v1RoboXing.mp3" id="15_jkv2x"]
+[ext_resource type="Shader" uid="uid://b77f0c00r1r5h" path="res://shaders/monitor.gdshader" id="17_dp3eg"]
+
+[sub_resource type="FogMaterial" id="FogMaterial_jbj1t"]
+density = -5.0527
+height_falloff = 0.00512001
+edge_fade = 1.71484
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ld40"]
+shader = ExtResource("17_dp3eg")
+shader_parameter/pixel_size = 2.0
+shader_parameter/crt_brightness = 1.2
+shader_parameter/crt_ghost = 4.0
+shader_parameter/crt_grid = 0.353
+shader_parameter/crt_white_noise = 0.109
+shader_parameter/crt_curve = 0.015
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+tonemap_mode = 2
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_temporal_reprojection_amount = 0.812
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jka67"]
+albedo_texture = ExtResource("1_o6xl0")
+uv1_scale = Vector3(1, 0.5, 1)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 0.999999
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wc5p8"]
+albedo_texture = ExtResource("2_tipki")
+uv1_scale = Vector3(0.33, 0.46, 1)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6iypd"]
+albedo_texture = ExtResource("3_85g3d")
+uv1_scale = Vector3(0.91, 1, 1)
+uv1_triplanar = true
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a0tk4"]
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
+albedo_texture = ExtResource("2_tipki")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tipki"]
+radius = 0.25
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsk3o"]
+albedo_texture = ExtResource("1_o6xl0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4arys"]
+albedo_texture = ExtResource("7_trceg")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_85g3d"]
+size = Vector3(0.5, 1.46074, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trceg"]
+albedo_texture = ExtResource("10_ya4ey")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eb6dy"]
+size = Vector3(0.5, 1.15886, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a8y0u"]
+albedo_texture = ExtResource("11_eb6dy")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jkv2x"]
+albedo_texture = ExtResource("14_a8y0u")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_trceg"]
+viewport_path = NodePath("Tutorial/Writing_walls")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jkv2x"]
+viewport_path = NodePath("Sprite3D2/Writing_walls2")
+
+[node name="Main" type="Node3D"]
+
+[node name="FogVolume" type="FogVolume" parent="."]
+shape = 4
+material = SubResource("FogMaterial_jbj1t")
+
+[node name="MUSIC" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_jkv2x")
+bus = &"Music"
+
+[node name="SCREEN_SHADER" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="SCREEN_SHADER"]
+material = SubResource("ShaderMaterial_0ld40")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a0tk4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.607, 0, 0, 0, 1, 0, -0.428227, 2.1063)
+material_override = SubResource("StandardMaterial3D_jka67")
+use_collision = true
+size = Vector3(300, 1, 300)
+
+[node name="Wall" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.18507, 0.969278, -1.8805)
+material_override = SubResource("StandardMaterial3D_wc5p8")
+use_collision = true
+size = Vector3(12.1857, 2.52393, 1)
+
+[node name="Wall4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.607, 0, 0, 0, 1, -14.9797, 1.02668, -1.73781)
+material_override = SubResource("StandardMaterial3D_wc5p8")
+use_collision = true
+size = Vector3(12.1857, 3.61157, 1)
+
+[node name="Wall2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.22243, -0.235318, 11.8264)
+material_override = SubResource("StandardMaterial3D_6iypd")
+use_collision = true
+size = Vector3(12.1857, 3.54706, 1)
+
+[node name="Wall3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.523808, 0.951188, -6.37443)
+material_override = SubResource("StandardMaterial3D_wc5p8")
+use_collision = true
+size = Vector3(6.02201, 2.7865, 1)
+
+[node name="BUTTON" parent="Wall3" instance=ExtResource("4_trceg")]
+transform = Transform3D(1, -0.000593573, 2.59437e-11, 0, -4.37114e-08, -1, 0.000593573, 1, -4.37114e-08, -0.73335, 0.04167, 0.971468)
+
+[node name="player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("camera", "motor_sound")]
+transform = Transform3D(-0.989979, 0, -0.141212, 0, 1, 0, 0.141212, 0, -0.989979, 2.50399, 0.968454, 2.64626)
+disable_mode = 2
+axis_lock_linear_y = true
+axis_lock_angular_y = true
+script = ExtResource("4_choun")
+SPEED = 200.0
+acc_speed = 0.1
+camera = NodePath("Camera")
+motor_sound = NodePath("motor_sound")
+
+[node name="collider" type="CollisionShape3D" parent="player"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.503965, 0)
+shape = SubResource("CylinderShape3D_a0tk4")
+
+[node name="Camera" type="Camera3D" parent="player"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -0.2, 0.4)
+fov = 90.0
+
+[node name="Ray" type="RayCast3D" parent="player/Camera" node_paths=PackedStringArray("end_point")]
+target_position = Vector3(0, 0, -2)
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_ya4ey")
+end_point = NodePath("../end_point")
+
+[node name="end_point" type="Node3D" parent="player/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="render" type="CSGCylinder3D" parent="player"]
+transform = Transform3D(1.042, 0, 0, 0, 0.5, 0, 0, 0, 1.042, 0, -0.555651, 0)
+material_override = SubResource("StandardMaterial3D_i5arm")
+
+[node name="motor_sound" type="AudioStreamPlayer3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.968454, 0)
+stream = ExtResource("6_tipki")
+pitch_scale = 1.07
+bus = &"VFX"
+
+[node name="Contollers" type="Node3D" parent="."]
+
+[node name="z_controller2" type="Node3D" parent="Contollers" node_paths=PackedStringArray("arm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152287, 0, -1.17997)
+script = ExtResource("6_eb6dy")
+is_not_rigidbody = true
+inverse = true
+arm = NodePath("../../Arm2/axis_arm")
+inside_angle = 60.0
+
+[node name="rotation_pt" type="Node3D" parent="Contollers/z_controller2"]
+
+[node name="Area3D" type="Area3D" parent="Contollers/z_controller2/rotation_pt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 2
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Contollers/z_controller2/rotation_pt/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011, -0.34, -0.009)
+shape = SubResource("CapsuleShape3D_tipki")
+
+[node name="top" type="CSGCylinder3D" parent="Contollers/z_controller2/rotation_pt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.534561, 0)
+layers = 2
+material_override = SubResource("StandardMaterial3D_jsk3o")
+radius = 0.05
+height = 0.8
+
+[node name="base" type="CSGBox3D" parent="Contollers/z_controller2"]
+transform = Transform3D(0.737203, 0, 0, 0, 1, 0, 0, 0, 0.306939, 0, 0.0397293, 0)
+material_override = SubResource("StandardMaterial3D_4arys")
+use_collision = true
+size = Vector3(1, 0.293344, 1)
+
+[node name="x_controller2" type="Node3D" parent="Contollers" node_paths=PackedStringArray("arm", "arm_extent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03017, 0, -0.630507)
+script = ExtResource("6_eb6dy")
+Axis_used = 2
+handle_max_rot = 45.0
+arm = NodePath("../../Arm2/axis_arm/arm_2")
+arm_extent = NodePath("../../Arm2/axis_arm/arm_1")
+SPEED = 0.5
+
+[node name="rotation_pt" type="Node3D" parent="Contollers/x_controller2"]
+
+[node name="Area3D" type="Area3D" parent="Contollers/x_controller2/rotation_pt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Contollers/x_controller2/rotation_pt/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011, -0.34, -0.009)
+shape = SubResource("CapsuleShape3D_tipki")
+
+[node name="top" type="CSGCylinder3D" parent="Contollers/x_controller2/rotation_pt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.534561, 0)
+layers = 2
+material_override = SubResource("StandardMaterial3D_jsk3o")
+radius = 0.05
+height = 0.8
+
+[node name="base" type="CSGBox3D" parent="Contollers/x_controller2"]
+transform = Transform3D(0.315884, 0, 0, 0, 1, 0, 0, 0, 0.689906, 0, 0.0397293, 0)
+material_override = SubResource("StandardMaterial3D_4arys")
+use_collision = true
+size = Vector3(1, 0.293344, 1)
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.5
+offset_top = -26.5
+offset_right = 42.5
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="UI"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("9_85g3d")
+
+[node name="Arm" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 2.28138, 1.20308, -2.87655)
+
+[node name="axis_arm" type="Node3D" parent="Arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.298586, 0)
+
+[node name="start_point" type="Node3D" parent="Arm/axis_arm"]
+transform = Transform3D(1, 1.49012e-08, 0, -1.49012e-08, 1, -1.06581e-14, -8.88178e-16, -1.77636e-14, 1, 0, 0, 0)
+
+[node name="arm_1" type="RigidBody3D" parent="Arm/axis_arm" node_paths=PackedStringArray("point")]
+transform = Transform3D(0.5, -0.866025, 0, 0.866025, 0.5, 0, 0, 0, 1, 0, 0, 0)
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("11_trceg")
+point = NodePath("../start_point")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm/axis_arm/arm_1"]
+transform = Transform3D(1, 5.96046e-08, -1.77636e-15, -5.96046e-08, 1, -8.17124e-14, 8.88178e-16, -1.27187e-12, 1, -4.76837e-07, -0.686765, 1.19209e-07)
+shape = SubResource("BoxShape3D_85g3d")
+
+[node name="first_part" type="CSGCylinder3D" parent="Arm/axis_arm/arm_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = SubResource("StandardMaterial3D_trceg")
+operation = 2
+radius = 0.3
+
+[node name="delete_part" type="CSGBox3D" parent="Arm/axis_arm/arm_1/first_part"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0526123, 0)
+operation = 2
+size = Vector3(0.7, 2.22925, 0.3)
+
+[node name="end_point" type="Node3D" parent="Arm/axis_arm/arm_1"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.10543e-15, -8.88178e-16, -1.06581e-14, 1, 0.0116658, -2.03318, 1.19209e-07)
+
+[node name="arm_2" type="RigidBody3D" parent="Arm/axis_arm" node_paths=PackedStringArray("point")]
+transform = Transform3D(0.5, 0.866025, 0, -0.866025, 0.5, 0, 0, 0, 1, 1.60518, -1.45759, 4.76837e-07)
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+center_of_mass_mode = 1
+script = ExtResource("11_trceg")
+point = NodePath("../arm_1/end_point")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm/axis_arm/arm_2"]
+transform = Transform3D(1, 0, 3.55271e-15, 1.80946e-25, 1, -4.44089e-13, -5.32907e-13, 9.166e-13, 1, 0.0211225, -1.1263, 1.19209e-07)
+shape = SubResource("BoxShape3D_eb6dy")
+
+[node name="second_part" type="CSGCylinder3D" parent="Arm/axis_arm/arm_2"]
+transform = Transform3D(1, 0, -5.32907e-15, -2.80834e-28, 1, -3.12639e-13, 8.88178e-16, 3.16192e-13, 1, 0.0211232, -0.623865, 3.57628e-07)
+material_override = SubResource("StandardMaterial3D_a8y0u")
+radius = 0.3
+height = 1.3999
+
+[node name="delete_part" type="CSGBox3D" parent="Arm/axis_arm/arm_2/second_part"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0204859, 0)
+operation = 1
+size = Vector3(0.7, 2.22925, 0.3)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Arm/axis_arm/arm_2"]
+transform = Transform3D(1, 0, 0, 0, 1, -1.77636e-14, 0, 1.77636e-14, 1, 0.0273015, -1.4402, -4.76837e-07)
+material_override = SubResource("StandardMaterial3D_jkv2x")
+radius = 0.3
+
+[node name="Arm2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, -4.37114e-08, -4.37114e-08, 1.91069e-15, -1, 0, 1, 1.91069e-15, -1.29811, 1.20308, -2.87655)
+
+[node name="axis_arm" type="Node3D" parent="Arm2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.298586, 0)
+
+[node name="start_point" type="Node3D" parent="Arm2/axis_arm"]
+transform = Transform3D(1, 1.49012e-08, 0, -1.49012e-08, 1, -1.06581e-14, -8.88178e-16, -1.77636e-14, 1, 0, 0, 0)
+
+[node name="arm_1" type="RigidBody3D" parent="Arm2/axis_arm" node_paths=PackedStringArray("point")]
+transform = Transform3D(0.663234, 0.748412, 5.75472e-08, -0.748412, 0.663234, 4.14639e-08, -7.1352e-09, -7.05693e-08, 1, 0, 0, 0)
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("11_trceg")
+point = NodePath("../start_point")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm2/axis_arm/arm_1"]
+transform = Transform3D(1, 5.96046e-08, -1.77636e-15, -5.96046e-08, 1, -8.17124e-14, 8.88178e-16, -1.27187e-12, 1, -4.76837e-07, -0.686765, 1.19209e-07)
+shape = SubResource("BoxShape3D_85g3d")
+
+[node name="first_part" type="CSGCylinder3D" parent="Arm2/axis_arm/arm_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = SubResource("StandardMaterial3D_trceg")
+operation = 2
+radius = 0.3
+
+[node name="delete_part" type="CSGBox3D" parent="Arm2/axis_arm/arm_1/first_part"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0526123, 0)
+operation = 2
+size = Vector3(0.7, 2.22925, 0.3)
+
+[node name="end_point" type="Node3D" parent="Arm2/axis_arm/arm_1"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.10543e-15, -8.88178e-16, -1.06581e-14, 1, 0.0116658, -2.03318, 1.19209e-07)
+
+[node name="arm_2" type="RigidBody3D" parent="Arm2/axis_arm" node_paths=PackedStringArray("point")]
+transform = Transform3D(0.57733, -0.816511, 6.20026e-08, 0.816511, 0.57733, -3.97004e-08, -3.38022e-09, 7.3546e-08, 1, -1.53976, -1.48546, 8.34465e-07)
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+center_of_mass_mode = 1
+script = ExtResource("11_trceg")
+point = NodePath("../arm_1/end_point")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arm2/axis_arm/arm_2"]
+transform = Transform3D(1, 0, 3.55271e-15, 1.80946e-25, 1, -4.44089e-13, -5.32907e-13, 9.166e-13, 1, 0.0211225, -1.1263, 1.19209e-07)
+shape = SubResource("BoxShape3D_eb6dy")
+
+[node name="second_part" type="CSGCylinder3D" parent="Arm2/axis_arm/arm_2"]
+transform = Transform3D(1, 0, -5.32907e-15, -2.80834e-28, 1, -3.12639e-13, 8.88178e-16, 3.16192e-13, 1, 0.0211232, -0.623865, 3.57628e-07)
+material_override = SubResource("StandardMaterial3D_a8y0u")
+radius = 0.3
+height = 1.3999
+
+[node name="delete_part" type="CSGBox3D" parent="Arm2/axis_arm/arm_2/second_part"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0204859, 0)
+operation = 1
+size = Vector3(0.7, 2.22925, 0.3)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Arm2/axis_arm/arm_2"]
+transform = Transform3D(1, 0, 0, 0, 1, -1.77636e-14, 0, 1.77636e-14, 1, 0.0273015, -1.4402, -4.76837e-07)
+material_override = SubResource("StandardMaterial3D_jkv2x")
+radius = 0.3
+
+[node name="Tutorial" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.77831, -0.343347, -1.36721)
+texture = SubResource("ViewportTexture_trceg")
+
+[node name="Writing_walls" type="SubViewport" parent="Tutorial"]
+
+[node name="Label" type="Label" parent="Tutorial/Writing_walls"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Hello, roboxing is supposed to be a mecha robot fighting game, 
+where you control the 
+robot movement through those green joysticks.
+
+To move around use AWSD and the arrow keys to look.
+Lastly you can hold E to drag the joysticks.
+
+Try pressing the red button with the joysticks 
+and themechanical arm!"
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0268, -2.33448, -1.34857)
+texture = SubResource("ViewportTexture_jkv2x")
+
+[node name="Writing_walls2" type="SubViewport" parent="Sprite3D2"]
+
+[node name="Label" type="Label" parent="Sprite3D2/Writing_walls2"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Music and sound effect were made by me XD
+"
+horizontal_alignment = 1
